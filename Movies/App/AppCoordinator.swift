@@ -9,7 +9,12 @@ import UIKit
 import SwiftUI
 
 final class AppCoordinator {
+    private let appDependencies: AppDependencies
     private let tabBarController = UITabBarController()
+    
+    init(appDependencies: AppDependencies) {
+        self.appDependencies = appDependencies
+    }
     
     func start() -> UIViewController {
         let moviesViewController = makeMoviesRootViewController()
@@ -21,11 +26,20 @@ final class AppCoordinator {
     }
     
     private func makeMoviesRootViewController() -> UIViewController {
-        let rootView = MoviesListView()
+        let navigationController = UINavigationController()
+        
+        let viewModel = MoviesListViewModel(moviesRepository: appDependencies.moviesRepository) {[weak self, weak navigationController] movieID in
+            guard let navigationController else {
+                return
+            }
+            self?.showMovieDetailsPlaceholder(movieID: movieID, in: navigationController)
+        }
+        
+        let rootView = MoviesListView(viewModel: viewModel)
         let hostingController = UIHostingController(rootView: rootView)
         hostingController.title = "Movies"
         
-        let navigationController = UINavigationController(rootViewController: hostingController)
+        navigationController.viewControllers = [hostingController]
         navigationController.tabBarItem = UITabBarItem(title: "Movies", image: UIImage(systemName: "film"), tag: 0)
         
         return navigationController
@@ -40,6 +54,14 @@ final class AppCoordinator {
         navigationController.tabBarItem = UITabBarItem(title: "WatchList", image: UIImage(systemName: "star.fill"), tag: 1)
         
         return navigationController
+    }
+    
+    private func showMovieDetailsPlaceholder(movieID: Int, in navigationController: UINavigationController) {
+        let viewController = UIViewController()
+        viewController.view.backgroundColor = .systemBackground
+        viewController.title = "Movie \(movieID)"
+
+        navigationController.pushViewController(viewController, animated: true)
     }
 }
 

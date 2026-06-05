@@ -15,7 +15,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = (scene as? UIWindowScene) else { return }
         
         let window = UIWindow(windowScene: windowScene)
-        let appCoordinator = AppCoordinator()
+        let dependencies = AppDependencies()
+        let appCoordinator = AppCoordinator(appDependencies: dependencies)
         
         window.rootViewController = appCoordinator.start()
         self.window = window
