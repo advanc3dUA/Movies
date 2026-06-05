@@ -46,11 +46,20 @@ final class AppCoordinator {
     }
     
     private func makeWatchListRootViewController() -> UIViewController {
-        let rootView = WatchListView()
+        let navigationController = UINavigationController()
+        
+        let viewModel = WatchListViewModel(watchListRepository: appDependencies.watchListRepository) {[weak self, weak navigationController] movieID in
+            guard let navigationController else {
+                return
+            }
+            self?.showMovieDetails(movieID: movieID, in: navigationController)
+        }
+        
+        let rootView = WatchListView(viewModel: viewModel)
         let hostingViewController = UIHostingController(rootView: rootView)
         hostingViewController.title = "WatchList"
         
-        let navigationController = UINavigationController(rootViewController: hostingViewController)
+        navigationController.viewControllers = [hostingViewController]
         navigationController.tabBarItem = UITabBarItem(title: "WatchList", image: UIImage(systemName: "star.fill"), tag: 1)
         
         return navigationController
