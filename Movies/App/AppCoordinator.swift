@@ -32,7 +32,7 @@ final class AppCoordinator {
             guard let navigationController else {
                 return
             }
-            self?.showMovieDetailsPlaceholder(movieID: movieID, in: navigationController)
+            self?.showMovieDetails(movieID: movieID, in: navigationController)
         }
         
         let rootView = MoviesListView(viewModel: viewModel)
@@ -56,12 +56,14 @@ final class AppCoordinator {
         return navigationController
     }
     
-    private func showMovieDetailsPlaceholder(movieID: Int, in navigationController: UINavigationController) {
-        let viewController = UIViewController()
-        viewController.view.backgroundColor = .systemBackground
-        viewController.title = "Movie \(movieID)"
-
-        navigationController.pushViewController(viewController, animated: true)
+    private func showMovieDetails(movieID: Int, in navigationController: UINavigationController) {
+        let viewModel = MovieDetailsViewModel(movieID: movieID, moviesRepository: appDependencies.moviesRepository, watchListRepository: appDependencies.watchListRepository)
+        
+        let rootView = MovieDetailsView(viewModel: viewModel)
+        let hostingController = UIHostingController(rootView: rootView)
+        hostingController.title = "Details"
+        
+        navigationController.pushViewController(hostingController, animated: true)
     }
 }
 
