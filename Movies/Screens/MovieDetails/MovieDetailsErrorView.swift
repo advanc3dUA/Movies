@@ -12,27 +12,16 @@ struct MovieDetailsErrorView: View {
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "exclamationmark.triangle")
-                .font(.system(size: 40))
-                .foregroundStyle(.secondary)
-
-            Text("Failed to Load Details")
-                .font(.title3)
-                .fontWeight(.semibold)
-
-            Text(message)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-
-            Button("Retry", action: onRetry)
-                .buttonStyle(.borderedProminent)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding()
+        StatePlaceholderView(
+            systemImage: "exclamationmark.triangle",
+            title: "Failed to Load Details",
+            message: message,
+            actionTitle: "Retry",
+            onAction: onRetry
+        )
     }
 }
 
 #Preview {
-    MovieDetailsErrorView(message: "Oops, something went wrong", onRetry: { })
+    MoviesListErrorView(message: "Failed to load Details.", onRetry: {})
 }

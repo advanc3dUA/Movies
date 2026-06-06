@@ -9,21 +9,11 @@ import SwiftUI
 
 struct WatchListEmptyView: View {
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "bookmark")
-                .font(.system(size: 40))
-                .foregroundStyle(.secondary)
-
-            Text("WatchList is Empty")
-                .font(.title3)
-                .fontWeight(.semibold)
-
-            Text("Add movies from the details screen to see them here.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding()
+        StatePlaceholderView(
+            systemImage: "bookmark",
+            title: "WatchList is Empty",
+            message: "Add movies from the details screen to see them here."
+        )
     }
 }
 

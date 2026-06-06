@@ -7,29 +7,20 @@
 
 import SwiftUI
 
+import SwiftUI
+
 struct MoviesListErrorView: View {
     let message: String
     let onRetry: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "exclamationmark.triangle")
-                .font(.system(size: 40))
-                .foregroundStyle(.secondary)
-
-            Text("Failed to Load Movies")
-                .font(.title3)
-                .fontWeight(.semibold)
-
-            Text(message)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-
-            Button("Retry", action: onRetry)
-                .buttonStyle(.borderedProminent)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding()
+        StatePlaceholderView(
+            systemImage: "exclamationmark.triangle",
+            title: "Failed to Load Movies",
+            message: message,
+            actionTitle: "Retry",
+            onAction: onRetry
+        )
     }
 }
 

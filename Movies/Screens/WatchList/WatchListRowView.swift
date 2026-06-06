@@ -11,29 +11,7 @@ struct WatchListRowView: View {
     let movie: Movie
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(movie.title)
-                .font(.headline)
-                .foregroundStyle(.primary)
-
-            HStack(spacing: 12) {
-                if let releaseDate = movie.releaseDate, !releaseDate.isEmpty {
-                    Text(releaseDate)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-
-                Text(String(format: "%.1f", movie.voteAverage))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-
-            Text(movie.overview)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .lineLimit(3)
-        }
-        .padding(.vertical, 8)
+        MovieRowContentView(movie: movie)
     }
 }
 
