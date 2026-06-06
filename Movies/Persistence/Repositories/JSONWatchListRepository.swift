@@ -93,7 +93,7 @@ final class JSONWatchListRepository: WatchListRepositoryProtocol {
     }
     
     private static func loadInitialWatchList(from fileURL: URL, fileManager: FileManager, decoder: JSONDecoder) -> [Movie] {
-        guard fileManager.fileExists(atPath: fileURL.path()) else {
+        guard fileManager.fileExists(atPath: fileURL.path) else {
             return []
         }
         
@@ -108,7 +108,7 @@ final class JSONWatchListRepository: WatchListRepositoryProtocol {
     private func persist(_ movies: [Movie]) throws {
         let directoryURL = fileURL.deletingLastPathComponent()
         
-        if !fileManager.fileExists(atPath: directoryURL.path()) {
+        if !fileManager.fileExists(atPath: directoryURL.path) {
             do {
                 try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: true)
             } catch {
