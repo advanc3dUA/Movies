@@ -23,6 +23,4 @@ final class TMDBMoviesRepository: MoviesRepositoryProtocol {
         let dto: MovieDetailsDTO = try await httpClient.perform(TMDBEndpoint.movieDetails(id: id))
         return MovieMapper.map(dto)
     }
-    
-    
 }

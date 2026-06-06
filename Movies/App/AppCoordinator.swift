@@ -8,6 +8,7 @@
 import UIKit
 import SwiftUI
 
+@MainActor
 final class AppCoordinator {
     private let appDependencies: AppDependencies
     private let tabBarController = UITabBarController()

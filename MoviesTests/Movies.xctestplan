@@ -1,0 +1,25 @@
+{
+  "configurations" : [
+    {
+      "id" : "1F250502-A92D-4131-B19A-AAEFBE90DBAB",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Movies.xcodeproj",
+        "identifier" : "BF580F032FD2A77600C877F9",
+        "name" : "MoviesTests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -33,6 +33,20 @@ final class JSONWatchListRepository: WatchListRepositoryProtocol {
         )
     }
     
+    init(fileURL: URL, fileManager: FileManager = .default, encoder: JSONEncoder = JSONEncoder(), decoder: JSONDecoder = JSONDecoder()) {
+        self.fileManager = fileManager
+        self.encoder = encoder
+        self.decoder = decoder
+        self.fileURL = fileURL
+        self.subject = CurrentValueSubject(
+            Self.loadInitialWatchList(
+                from: fileURL,
+                fileManager: fileManager,
+                decoder: decoder
+            )
+        )
+    }
+    
     func fetchWatchList() -> [Movie] {
         subject.value
     }
