@@ -29,10 +29,11 @@ final class AppCoordinator {
     private func makeMoviesRootViewController() -> UIViewController {
         let navigationController = UINavigationController()
         
-        let viewModel = MoviesListViewModel(moviesRepository: appDependencies.moviesRepository) {[weak self, weak navigationController] movieID in
+        let viewModel = MoviesListViewModel(moviesRepository: appDependencies.moviesRepository, watchListRepository: appDependencies.watchListRepository) { [weak self, weak navigationController] movieID in
             guard let navigationController else {
                 return
             }
+            
             self?.showMovieDetails(movieID: movieID, in: navigationController)
         }
         
@@ -61,7 +62,7 @@ final class AppCoordinator {
         hostingViewController.title = "WatchList"
         
         navigationController.viewControllers = [hostingViewController]
-        navigationController.tabBarItem = UITabBarItem(title: "WatchList", image: UIImage(systemName: "star.fill"), tag: 1)
+        navigationController.tabBarItem = UITabBarItem(title: "WatchList", image: UIImage(systemName: "bookmark.fill"), tag: 1)
         
         return navigationController
     }

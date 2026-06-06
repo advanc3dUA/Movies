@@ -31,15 +31,20 @@ struct MoviesListView: View {
         case .empty:
             MoviesListEmptyView()
             
-        case let .loaded(movies):
-            List(movies) { movie in
-                Button {
-                    viewModel.didSelectMovie(id: movie.id)
-                } label: {
-                    MoviesListRowView(movie: movie)
+        case let .loaded(items):
+            List(items) { item in
+                MoviesListRowView(
+                    item: item,
+                    onToggleWatchList: {
+                        viewModel.toggleWatchList(for: item.movie)
+                    }
+                )
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    viewModel.didSelectMovie(id: item.movie.id)
                 }
-                .buttonStyle(.plain)
             }
+            .listStyle(.plain)
             
         case let .error(message):
             MoviesListErrorView(

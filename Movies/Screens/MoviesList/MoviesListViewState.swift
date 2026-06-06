@@ -10,7 +10,7 @@ import Foundation
 enum MoviesListViewState: Equatable {
     case idle
     case loading
-    case loaded([Movie])
+    case loaded([MoviesListItem])
     case empty
     case error(message: String)
 }

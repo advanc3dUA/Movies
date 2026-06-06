@@ -55,16 +55,14 @@ struct MovieDetailsView: View {
         case let .loaded(movieDetails):
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    watchListButton
-                    
                     VStack(alignment: .leading, spacing: 8) {
                         detailsHeader(movieDetails)
                         detailsMeta(movieDetails)
-                        
+
                         if !movieDetails.genres.isEmpty {
                             genresText(movieDetails)
                         }
-                        
+
                         Text(movieDetails.overview)
                             .font(.body)
                             .foregroundStyle(.primary)
@@ -76,20 +74,20 @@ struct MovieDetailsView: View {
         }
     }
     
-    private var watchListButton: some View {
-        Button {
-            viewModel.toggleWatchList()
-        } label: {
-            Text(viewModel.isInWatchList ? "Remove from WatchList" : "Add to WatchList")
-                .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.borderedProminent)
-    }
-    
     private func detailsHeader(_ movieDetails: MovieDetails) -> some View {
-        Text(movieDetails.title)
-            .font(.title)
-            .fontWeight(.bold)
+        HStack(alignment: .top, spacing: 12) {
+            Text(movieDetails.title)
+                .font(.title)
+                .fontWeight(.bold)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            WatchListToggleButton(
+                isSelected: viewModel.isInWatchList,
+                action: {
+                    viewModel.toggleWatchList()
+                }
+            )
+        }
     }
     
     private func detailsMeta(_ movieDetails: MovieDetails) -> some View {

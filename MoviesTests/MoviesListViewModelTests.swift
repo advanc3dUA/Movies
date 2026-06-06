@@ -12,18 +12,21 @@ import XCTest
 final class MoviesListViewModelTests: XCTestCase {
     private var sut: MoviesListViewModel!
     private var moviesRepository: MockMoviesRepository!
+    private var watchListRepository: MockWatchListRepository!
     private var selectedMovieID: Int?
 
     override func setUp() {
         super.setUp()
 
         moviesRepository = MockMoviesRepository()
+        watchListRepository = MockWatchListRepository()
         selectedMovieID = nil
     }
 
     override func tearDown() {
         sut = nil
         moviesRepository = nil
+        watchListRepository = nil
         selectedMovieID = nil
         super.tearDown()
     }
@@ -37,7 +40,15 @@ final class MoviesListViewModelTests: XCTestCase {
         await sut.loadIfNeeded()
 
         // Assert
-        XCTAssertEqual(sut.state, .loaded([makeMovie(id: 1, title: "Inception")]))
+        XCTAssertEqual(
+            sut.state,
+            .loaded([
+                MoviesListItem(
+                    movie: makeMovie(id: 1, title: "Inception"),
+                    isInWatchList: false
+                )
+            ])
+        )
     }
 
     func test_loadIfNeeded_setsEmptyState_whenRepositoryReturnsNoMovies() async {
@@ -87,10 +98,30 @@ final class MoviesListViewModelTests: XCTestCase {
         // Assert
         XCTAssertEqual(selectedMovieID, 42)
     }
+    
+    func test_loadIfNeeded_setsLoadedStateWithWatchListFlag_whenMovieIsInWatchList() async throws {
+        // Arrange
+        let movie = makeMovie(id: 1, title: "Inception")
+        moviesRepository.fetchMoviesResult = .success([movie])
+        try watchListRepository.add(movie)
+        sut = makeSUT()
+
+        // Act
+        await sut.loadIfNeeded()
+
+        // Assert
+        XCTAssertEqual(
+            sut.state,
+            .loaded([
+                MoviesListItem(movie: movie, isInWatchList: true)
+            ])
+        )
+    }
 
     private func makeSUT() -> MoviesListViewModel {
         MoviesListViewModel(
             moviesRepository: moviesRepository,
+            watchListRepository: watchListRepository,
             onMovieSelected: { [weak self] movieID in
                 self?.selectedMovieID = movieID
             }
